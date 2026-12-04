@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Official results · ScoreAppeal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>ScoreAppeal</strong><a href="/">Race control</a></header>
+  <main>
+    <h1>Official race results</h1>
+    <section>
+      <form id="official-picker">
+        <label>Stage <select name="stage"></select></label>
+        <label>Edition <select name="edition"></select></label>
+        <label><input type="checkbox" name="follow" checked> Follow new official publications</label>
+        <button type="submit">Refresh now</button>
+      </form>
+      <p id="board-status" role="status"></p>
+    </section>
+    <section id="result-board" aria-live="polite"></section>
+  </main>
+  <script type="module" src="/spectator.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timing sheet · ScoreAppeal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>ScoreAppeal</strong><a href="/">Race control</a><a href="/stewards">Steward desk</a></header>
+  <main>
+    <h1>Record a timing sheet</h1>
+    <section>
+      <p id="format-description">Paste up to 60 rows with columns entrant, lap, ms, source and role. Every row still needs independent verification after recording.</p>
+      <form id="timing-sheet" aria-describedby="format-description">
+        <label>Stage <select name="stage" required></select></label>
+        <label>Recorder <input name="actor" maxlength="90" required></label>
+        <label>CSV sheet <textarea name="sheet" rows="10" cols="68" maxlength="14000" required></textarea></label>
+        <div><button type="submit">Check sheet</button><button type="button" id="record-checked" disabled>Record checked sheet</button></div>
+      </form>
+      <p id="import-status" role="status"></p>
+    </section>
+    <section id="import-results" aria-live="polite"></section>
+  </main>
+  <script type="module" src="/timing-import.js"></script>
+</body>
+</html>

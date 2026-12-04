@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScoreAppeal · Race control</title>
+<link href="/style.css" rel="stylesheet">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><strong>ScoreAppeal</strong><span>Harbor Circuit Meet</span></header>
+<main>
+  <h1>Race control</h1>
+  <p><a href="/reports">Reports and evidence</a> · <a href="/stewards">Steward desk</a> · <a href="/scenarios">Penalty scenarios</a> · <a href="/timing-sheet">Timing sheet</a> · <a href="/results">Official results</a></p>
+  <nav aria-label="Race stages" id="navigation"></nav>
+  <p id="status" role="status"></p>
+  <h2 id="stage-name"></h2>
+  <section class="overview" aria-label="Qualification" id="qualification"></section>
+  <section><h3>Official publication</h3><div id="official"></div><details><summary>Publication history</summary><div id="history"></div></details></section>
+  <section><h3>Live score projection</h3><div id="live"></div>
+    <form data-command="trial"><label>Entrant<select name="entrant" required></select></label><label>Trial penalty<select name="code"><option value="track-limit">Track limit · 4 s</option><option value="unsafe-release">Unsafe release · 9 s</option></select></label><button>Calculate trial</button></form>
+    <div id="trial" aria-live="polite"></div>
+  </section>
+  <section><h3>Timing evidence</h3><div id="observations"></div>
+    <form data-command="observe"><label>Entrant<select name="entrant" required></select></label><label>Lap<input name="lap" type="number" min="1" value="1" required></label><label>Milliseconds<input name="ms" type="number" min="1" max="9000000" required></label><label>Source<input name="source" required></label><label>Role<select name="role"><option value="primary">Primary</option><option value="supplement">Supplemental</option></select></label><label>Recorder<input name="actor" required></label><button>Record reading</button></form>
+    <form data-command="verify"><label>Unverified evidence<select name="id" required></select></label><label>Verifier<input name="actor" required></label><button>Verify reading</button></form>
+  </section>
+  <section><h3>Track penalties</h3><div id="penalties"></div>
+    <form data-command="penalize"><label>Entrant<select name="entrant" required></select></label><label>Penalty<select name="code"><option value="track-limit">Track limit · 4 s</option><option value="unsafe-release">Unsafe release · 9 s</option></select></label><label>Steward<input name="actor" required></label><button>Record penalty</button></form>
+  </section>
+  <section><h3>Appeal docket</h3><div id="appeals"></div>
+    <form data-command="appeal"><label>Entrant<select name="entrant" required></select></label><label>Claim<select name="claim"><option value="lap">Replace lap reading</option><option value="penalty">Reduce penalty</option></select></label><label>Original evidence or penalty ID<input name="original" required></label><label>Supplemental evidence ID<input name="replacement" required></label><label>New penalty in ms<input name="requestedMs" type="number" min="0" max="9000" value="0"></label><label>Reason<input name="reason" required></label><label>Filed by<input name="actor" required></label><button>File appeal</button></form>
+    <form data-command="decide"><label>Pending appeal<select name="id" required></select></label><label>Decision<select name="outcome"><option value="accepted">Accept</option><option value="denied">Deny</option></select></label><label>Reason<input name="reason" required></label><label>Adjudicator<input name="actor" required></label><button>Record decision</button></form>
+  </section>
+  <section><h3>Stage operations</h3>
+    <form data-command="start"><label>Grid official<input name="actor" required></label><button>Confirm starters</button></form>
+    <form data-command="publish"><label>Publication reason<input name="reason" required></label><label>Results official<input name="actor" required></label><button>Publish results</button></form>
+  </section>
+</main>
+</body>
+</html>

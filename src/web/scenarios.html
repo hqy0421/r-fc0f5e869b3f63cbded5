@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steward scenarios · ScoreAppeal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>ScoreAppeal</strong><a href="/">Race control</a><a href="/stewards">Steward desk</a></header>
+  <main>
+    <h1>Compare penalty scenarios</h1>
+    <section>
+      <form id="new-scenario">
+        <label>Stage <select name="stage" required></select></label>
+        <label>Driver <select name="entrant" required></select></label>
+        <label>Penalty
+          <select name="code">
+            <option value="track-limit">Track limit</option><option value="unsafe-release">Unsafe release</option>
+          </select>
+        </label>
+        <label>Scenario name <input name="name" maxlength="90" required></label>
+        <button type="submit">Add scenario</button>
+      </form>
+      <div id="scenario-list"></div>
+      <button type="button" id="calculate">Compare with live results</button>
+      <p id="scenario-message" role="status"></p>
+    </section>
+    <section id="scenario-results" aria-live="polite"></section>
+  </main>
+  <script type="module" src="/scenarios.js"></script>
+</body>
+</html>

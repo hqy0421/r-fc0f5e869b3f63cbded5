@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steward desk · ScoreAppeal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>ScoreAppeal</strong><a href="/">Race control</a><a href="/reports">Reports</a></header>
+  <main>
+    <h1>Steward desk</h1>
+    <nav id="desk-nav" aria-label="Operations views">
+      <button type="button" data-view="briefings">Briefings</button>
+      <button type="button" data-view="workload">Workload</button>
+      <button type="button" data-view="readiness">Stage checks</button>
+      <button type="button" data-view="coverage">Timing coverage</button>
+      <button type="button" data-view="audit">Ledger check</button>
+      <button type="button" data-view="directory">Drivers</button>
+      <button type="button" data-view="publication">Results printout</button>
+    </nav>
+    <section id="query-panel">
+      <form id="desk-query">
+        <label>Stage <select name="stage"></select></label>
+        <div id="query-fields"></div>
+        <button type="submit">Refresh view</button>
+      </form>
+      <p id="desk-status" role="status"></p>
+    </section>
+    <section id="desk-output" aria-live="polite"></section>
+    <section id="briefing-editor" hidden>
+      <h2>Post a stage briefing</h2>
+      <form id="notice-form">
+        <label>Desk
+          <select name="facility">
+            <option value="grid">Grid</option><option value="track">Track</option>
+            <option value="timing">Timing</option><option value="results">Results</option>
+          </select>
+        </label>
+        <label>Title <input name="title" maxlength="90" required></label>
+        <label>Message <textarea name="message" rows="3" maxlength="1200" required></textarea></label>
+        <label>Author <input name="actor" maxlength="90" required></label>
+        <button type="submit">Post briefing</button>
+      </form>
+      <form id="retire-notice">
+        <label>Active briefing <select name="id" required></select></label>
+        <label>Reason to retire <input name="reason" maxlength="500" required></label>
+        <label>Author <input name="actor" maxlength="90" required></label>
+        <button type="submit">Retire briefing</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/desk.js"></script>
+</body>
+</html>

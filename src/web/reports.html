@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScoreAppeal reports</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Race control reports</h1>
+    <p><a href="/">Back to race control</a></p>
+  </header>
+  <main>
+    <section>
+      <form id="report-filter">
+        <label>Stage <select name="stage" required></select></label>
+        <label>Report
+          <select name="report">
+            <option value="laps">Lap splits</option>
+            <option value="evidence">Evidence trail</option>
+            <option value="docket">Appeal docket</option>
+            <option value="penalties">Penalty evidence</option>
+            <option value="qualifying">Qualification</option>
+            <option value="path">Source stages</option>
+            <option value="editions">Compare results</option>
+            <option value="chronology">Command chronology</option>
+          </select>
+        </label>
+        <div id="options"></div>
+        <button type="submit">Load report</button>
+      </form>
+      <p id="notice" role="status"></p>
+    </section>
+    <section id="report" aria-live="polite"></section>
+  </main>
+  <script type="module" src="/reports.js"></script>
+</body>
+</html>
