@@ -7,6 +7,7 @@ export type EvidenceUse = {
   role: "effective" | "original" | "alternate" | "unverified";
   appeals: { id: string; use: string; outcome: string }[];
   publications: { number: number; used: boolean; version: number }[];
+  crossings: { attribution: string; crossing: string; status: string }[];
 };
 
 function references(appeal: Appeal, id: string) {
@@ -36,6 +37,12 @@ export function evidenceTrail(state: State, stageId: string, entrant?: string, l
     const active = basis.laps.get(`${item.entrant}/${item.lap}`)?.id === item.id;
     const role = active ? "effective" : !item.verifier ? "unverified"
       : item.role === "primary" ? "original" : "alternate";
+    const crossings = state.attributions
+      .filter((attribution) => attribution.stage === stageId && attribution.entrant === item.entrant
+        && attribution.lap === item.lap && attribution.status === "effective")
+      .map((attribution) => ({
+        attribution: attribution.id, crossing: attribution.crossingId, status: attribution.status,
+      }));
     return {
       item,
       role,
@@ -44,6 +51,7 @@ export function evidenceTrail(state: State, stageId: string, entrant?: string, l
         return use ? [{ id: appeal.id, use, outcome: appeal.decision?.outcome ?? "pending" }] : [];
       }),
       publications: history(stage, item.entrant, item.id),
+      crossings,
     };
   });
 }

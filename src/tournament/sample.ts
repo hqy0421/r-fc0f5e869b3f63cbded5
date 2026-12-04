@@ -14,7 +14,7 @@ export function sample(): State {
     entrants: { A12: "Aster", B07: "Bramble", C21: "Cypress", D05: "Dahlia", E18: "Elm",
       K02: "Kestrel", L14: "Linden", M09: "Mica" },
     stages: structuredClone(rules).map((rule) => ({ rule, state: "scheduled", starters: [], startBasis: [], history: [] })),
-    observations: [], penalties: [], appeals: [], journal: [],
+    observations: [], penalties: [], appeals: [], videoClips: [], attributions: [], journal: [],
   };
   const send = (stage: string, kind: string, actor: string, fields = {}) =>
     applyCommand(state, { stage, kind, actor, baseVersion: state.version, ...fields });

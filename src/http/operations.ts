@@ -5,6 +5,7 @@ import { competitorDirectory, competitorRecord } from "../tournament/competitors
 import { reviewWorkload } from "../review/workload.ts";
 import { stageReadiness } from "../tournament/readiness.ts";
 import { stageCoverage } from "../evidence/coverage.ts";
+import { videoBoard } from "../evidence/video.ts";
 import { integrityReport } from "../journal/integrity.ts";
 import { publicationFor, qualifyingReport } from "../tournament/qualifying.ts";
 
@@ -26,6 +27,14 @@ function numeric(input: string | undefined, field: string, max = Number.MAX_SAFE
   return value;
 }
 
+const videoBoardRoute = (state: State, input: URLSearchParams) => {
+  const args = values(input, ["stage", "entrant", "status", "clip", "search"]);
+  return videoBoard(state, {
+    stage: args("stage"), entrant: args("entrant"), status: args("status"),
+    clip: args("clip"), search: args("search"),
+  });
+};
+
 const routes = new Map<string, (state: State, input: URLSearchParams) => unknown>([
   ["/api/operations/briefings", (state, input) => {
     const args = values(input, ["stage", "facility", "status", "before", "limit"]);
@@ -42,6 +51,11 @@ const routes = new Map<string, (state: State, input: URLSearchParams) => unknown
   ["/api/operations/workload", (state, input) => reviewWorkload(state, values(input, ["stage"])("stage"))],
   ["/api/operations/readiness", (state, input) => stageReadiness(state, values(input, ["stage"])("stage") ?? "")],
   ["/api/operations/coverage", (state, input) => stageCoverage(state, values(input, ["stage"])("stage") ?? "")],
+  ["/api/operations/video", videoBoardRoute],
+  ["/api/operations/video-crossings", videoBoardRoute],
+  ["/api/operations/crossings", videoBoardRoute],
+  ["/api/video", videoBoardRoute],
+  ["/api/video/board", videoBoardRoute],
   ["/api/operations/audit", (state, input) => {
     const id = values(input, ["stage"])("stage");
     return integrityReport(state, id ? stageFor(state, id) : undefined);

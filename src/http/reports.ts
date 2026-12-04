@@ -7,6 +7,7 @@ import { docket } from "../review/docket.ts";
 import { penaltyTrail } from "../review/penalty-trail.ts";
 import { qualifyingReport, qualificationTree, publicationFor } from "../tournament/qualifying.ts";
 import { chronology } from "../journal/chronology.ts";
+import { videoBoard } from "../evidence/video.ts";
 
 export function hasMeetReport(route: string) {
   return routes.has(route);
@@ -95,6 +96,27 @@ const routes = new Map<string, (state: State, input: URLSearchParams) => unknown
     return chronology(state, {
       stage: values.stage, actor: values.actor, kind: values.kind, before: number(values.before, "before"),
       limit: number(values.limit, "limit", 1, 100) ?? 25,
+    });
+  }],
+  ["/api/reports/video", (state, input) => {
+    const values = readFields(input, "stage", "entrant", "status", "clip", "search");
+    return videoBoard(state, {
+      stage: values.stage, entrant: values.entrant, status: values.status,
+      clip: values.clip, search: values.search,
+    });
+  }],
+  ["/api/reports/video-crossings", (state, input) => {
+    const values = readFields(input, "stage", "entrant", "status", "clip", "search");
+    return videoBoard(state, {
+      stage: values.stage, entrant: values.entrant, status: values.status,
+      clip: values.clip, search: values.search,
+    });
+  }],
+  ["/api/reports/crossings", (state, input) => {
+    const values = readFields(input, "stage", "entrant", "status", "clip", "search");
+    return videoBoard(state, {
+      stage: values.stage, entrant: values.entrant, status: values.status,
+      clip: values.clip, search: values.search,
     });
   }],
 ]);

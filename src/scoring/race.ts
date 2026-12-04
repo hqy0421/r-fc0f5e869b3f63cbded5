@@ -46,10 +46,17 @@ export function project(state: State, stage: Stage, trial?: { entrant: string; c
   const rows = effectiveStarters(state, stage).map((entrant): Row => {
     const observations = [];
     const missing = [];
+    const crossingUses: Row["crossings"] = [];
     for (let lap = 1; lap <= stage.rule.laps; lap++) {
       const item = laps.get(`${entrant}/${lap}`);
       if (item) observations.push(item);
       else missing.push(lap);
+      for (const attribution of state.attributions) {
+        if (attribution.status === "effective" && attribution.stage === stage.rule.id
+          && attribution.entrant === entrant && attribution.lap === lap) {
+          crossingUses.push({ lap, crossing: attribution.crossingId, attribution: attribution.id });
+        }
+      }
     }
     const entries = [...penalties.values()].filter((item) => item.entrant === entrant)
       .map(({ id, ms }) => ({ id, ms }));
@@ -58,7 +65,7 @@ export function project(state: State, stage: Stage, trial?: { entrant: string; c
     const penaltyMs = entries.reduce((sum, item) => sum + item.ms, 0);
     return { entrant, rank: null, rawMs, penaltyMs, totalMs: rawMs + penaltyMs,
       bestMs: observations.length ? Math.min(...observations.map((item) => item.ms)) : null,
-      evidence: observations.map((item) => item.id), penalties: entries, missing };
+      evidence: observations.map((item) => item.id), penalties: entries, missing, crossings: crossingUses };
   });
   rows.sort((a, b) => Number(Boolean(a.missing.length)) - Number(Boolean(b.missing.length))
     || a.totalMs - b.totalMs || (a.bestMs ?? Infinity) - (b.bestMs ?? Infinity)

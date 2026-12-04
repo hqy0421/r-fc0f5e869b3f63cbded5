@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video crossings · ScoreAppeal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>ScoreAppeal</strong><a href="/">Race control</a><a href="/reports">Reports</a><a href="/stewards">Steward desk</a><a href="/timing-sheet">Timing sheet</a></header>
+  <main>
+    <h1>Video crossings and attribution</h1>
+    <p>Every distinguishable line crossing in a submitted clip gets its own identity. Attribute each crossing to one lap use; a crossing can be the effective basis for at most one use across the whole meet. Corrections are audited, and published editions keep the crossing they used.</p>
+
+    <section aria-label="Availability board">
+      <h2>Crossing availability</h2>
+      <form id="board-filter">
+        <label>Stage<select name="stage"><option value="">All stages</option></select></label>
+        <label>Entrant<select name="entrant"><option value="">All entrants</option></select></label>
+        <label>Status<select name="status"><option value="">Any</option><option value="free">Free</option><option value="used">Effective use</option></select></label>
+        <label>Search<input name="search" maxlength="200" placeholder="clip, crossing, actor, reason"></label>
+        <button type="submit">Refresh board</button>
+      </form>
+      <p id="board-summary" role="status"></p>
+      <div id="board" aria-live="polite"></div>
+    </section>
+
+    <section aria-label="Batch submission">
+      <h2>Submit video batch</h2>
+      <p id="batch-hint">One clip may contain several real crossings as long as each has a distinct offset (ms inside the clip). Crossings are validated as one atomic batch.</p>
+      <form id="batch-form">
+        <label>Desk stage<select name="stage" required></select></label>
+        <label>Post / operator<input name="actor" maxlength="90" required placeholder="Video Post 1"></label>
+        <label>Batch label<input name="batch" maxlength="90" placeholder="Morning line cameras"></label>
+        <label>Clip title<input name="label" maxlength="120" required placeholder="Harbor line camera · feed 3"></label>
+        <label>Video source<input name="source" maxlength="90" required placeholder="Review camera 3"></label>
+        <label>Crossings JSON (array)<textarea name="crossings" rows="7" cols="72" required spellcheck="false">[{"atMs": 48000, "entrant": "D05", "timeMs": 53000, "note": "First pass"}, {"atMs": 101000, "entrant": "D05", "timeMs": 53000, "note": "Second pass"}]</textarea></label>
+        <div><button type="button" id="preview-batch">Check batch</button><button type="submit" id="submit-batch">Submit batch</button></div>
+      </form>
+      <p id="batch-status" role="status"></p>
+      <div id="batch-result"></div>
+    </section>
+
+    <section aria-label="Attribution">
+      <h2>Attribute a crossing to a lap</h2>
+      <form id="attribute-form">
+        <label>Crossing<select name="crossing" required></select></label>
+        <label>Target stage<select name="stage" required></select></label>
+        <label>Entrant<select name="entrant" required></select></label>
+        <label>Lap<input name="lap" type="number" min="1" value="1" required></label>
+        <label>Check reading (optional)<input name="observation" maxlength="90" placeholder="E… observation id"></label>
+        <label>Reason<textarea name="reason" rows="2" maxlength="500" required placeholder="Crossing matches lap split on review"></textarea></label>
+        <label>Referee / operator<input name="actor" maxlength="90" required></label>
+        <button type="submit">File attribution</button>
+      </form>
+      <p id="attribute-status" role="status"></p>
+    </section>
+
+    <section aria-label="Correction">
+      <h2>Correct an attribution</h2>
+      <p>Correction is validated before anything changes: if it fails, the original usage stays effective. After a successful correction, earlier official editions still record the crossing they used.</p>
+      <form id="correct-form">
+        <label>Effective attribution<select name="id" required></select></label>
+        <label>New stage<select name="stage" required></select></label>
+        <label>New entrant<select name="entrant" required></select></label>
+        <label>New lap<input name="lap" type="number" min="1" value="1" required></label>
+        <label>Correction reason<textarea name="reason" rows="2" maxlength="500" required placeholder="The two passes were assigned in reverse order"></textarea></label>
+        <label>Referee / operator<input name="actor" maxlength="90" required></label>
+        <button type="submit">Correct attribution</button>
+      </form>
+      <p id="correct-status" role="status"></p>
+    </section>
+
+    <section aria-label="Recheck">
+      <h2>Recheck a clip</h2>
+      <form id="recheck-form">
+        <label>Clip<select name="clip" required></select></label>
+        <label>Reviewer<input name="actor" maxlength="90" required></label>
+        <label>Result<select name="result"><option value="rechecked">Rechecked</option><option value="confirmed">Confirmed</option><option value="flagged">Flagged</option></select></label>
+        <label>Note<input name="note" maxlength="500" placeholder="Reviewed again against timing loop"></label>
+        <button type="submit">Record recheck</button>
+      </form>
+      <p id="recheck-status" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="/video.js"></script>
+</body>
+</html>

@@ -12,6 +12,7 @@ import { operationAvailable, serveOperation } from "./operations.ts";
 import { evaluateScenarios } from "../review/scenarios.ts";
 import { label } from "../evidence/timing.ts";
 import { previewTimingSheet } from "../evidence/timing-sheet.ts";
+import { previewVideoBatch } from "../evidence/video.ts";
 
 const assets = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
@@ -30,6 +31,8 @@ const assets = new Map([
   ["/scenarios.js", ["scenarios.js", "text/javascript; charset=utf-8"]],
   ["/timing-sheet", ["timing-import.html", "text/html; charset=utf-8"]],
   ["/timing-import.js", ["timing-import.js", "text/javascript; charset=utf-8"]],
+  ["/video", ["video.html", "text/html; charset=utf-8"]],
+  ["/video.js", ["video.js", "text/javascript; charset=utf-8"]],
   ["/style.css", ["style.css", "text/css; charset=utf-8"]],
 ]);
 
@@ -98,6 +101,31 @@ export function createApp(journal = new Journal(sample())) {
       if (req.method === "POST" && url.pathname === "/api/timing-sheet/import") {
         const input = await objectBody(req);
         sendJSON(res, 201, journal.recordTimingSheet(input));
+        return;
+      }
+      if (req.method === "POST" && url.pathname === "/api/video/preview") {
+        const input = await objectBody(req);
+        sendJSON(res, 200, previewVideoBatch(journal.read(), input));
+        return;
+      }
+      const videoWriteRoutes: Record<string, string> = {
+        "/api/video/clips": "submit-video",
+        "/api/video/submit": "submit-video",
+        "/api/video/batch": "submit-video",
+        "/api/video/attributions": "attribute-crossing",
+        "/api/video/attribute": "attribute-crossing",
+        "/api/video/corrections": "correct-attribution",
+        "/api/video/correct": "correct-attribution",
+        "/api/video/checks": "recheck-video",
+        "/api/video/recheck": "recheck-video",
+      };
+      if (req.method === "POST" && videoWriteRoutes[url.pathname]) {
+        const input = await objectBody(req);
+        const current = journal.read().version;
+        const envelopeStage = input.stage ?? input.stageId ?? input.targetStage ?? input.toStage;
+        sendJSON(res, 200, journal.submit({
+          baseVersion: current, stage: envelopeStage, ...input, kind: videoWriteRoutes[url.pathname],
+        }));
         return;
       }
       if (req.method === "POST" && url.pathname === "/api/commands") {

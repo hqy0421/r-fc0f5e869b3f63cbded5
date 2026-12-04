@@ -47,6 +47,12 @@ export interface Appeal {
   decision?: { outcome: "accepted" | "denied"; by: string; reason: string; version: number };
 }
 
+export interface RowCrossingUse {
+  lap: number;
+  crossing: string;
+  attribution: string;
+}
+
 export interface Row {
   entrant: EntrantId;
   rank: number | null;
@@ -57,6 +63,78 @@ export interface Row {
   evidence: string[];
   penalties: { id: string; ms: number }[];
   missing: number[];
+  crossings: RowCrossingUse[];
+}
+
+/** One distinguishable line crossing inside a submitted video clip. */
+export interface CrossingMark {
+  id: string;
+  /** 1-based occurrence order within the clip. */
+  seq: number;
+  /** Offset inside the clip (ms) that separates this crossing from the others. */
+  atMs: number;
+  /** Entrant identified on screen when the clip was submitted, if any. */
+  entrant?: EntrantId;
+  /** Timing value read at the crossing (ms), used to cross-check the sheet. */
+  timeMs?: number;
+  note?: string;
+}
+
+/** A repeated review of the same clip by another post/operator. */
+export interface VideoCheck {
+  by: string;
+  version: number;
+  note?: string;
+  result?: string;
+}
+
+/** A video recording segment submitted as part of a batch. */
+export interface VideoClip {
+  id: string;
+  label: string;
+  source: string;
+  /** Stage desk context the batch was submitted under. */
+  stage: StageId;
+  submittedBy: string;
+  batch: string;
+  version: number;
+  crossings: CrossingMark[];
+  checks: VideoCheck[];
+}
+
+export interface AttributionTarget {
+  stage: StageId;
+  entrant: EntrantId;
+  lap: number;
+  /** Optional timing reading the crossing is used to check. */
+  observationId?: string;
+}
+
+/**
+ * A declaration that a particular crossing belongs to one lap use.
+ * A crossing may have several declarations, but at most one is effective:
+ * the first one becomes effective and later conflicting declarations are blocked.
+ */
+export type AttributionStatus = "effective" | "blocked";
+
+export interface AttributionRevision {
+  version: number;
+  by: string;
+  reason: string;
+  from: AttributionTarget;
+  to: AttributionTarget;
+}
+
+export interface CrossingAttribution extends AttributionTarget {
+  id: string;
+  crossingId: string;
+  declaredBy: string;
+  reason: string;
+  status: AttributionStatus;
+  /** Version of the latest correction (or creation). */
+  version: number;
+  createdAtVersion: number;
+  revisions: AttributionRevision[];
 }
 
 export interface Publication {
@@ -86,6 +164,8 @@ export interface State {
   observations: Observation[];
   penalties: Penalty[];
   appeals: Appeal[];
+  videoClips: VideoClip[];
+  attributions: CrossingAttribution[];
   journal: { version: number; stage: StageId; kind: string; actor: string }[];
 }
 
